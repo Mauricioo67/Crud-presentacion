@@ -1,4 +1,6 @@
 <?php
+// -- nombre  : Johny Mauricio Mita Gutierrez -- Traducción al español y verificación del código 2026-03-15
+// -- nombre  : Johny Mauricio Mita Gutierrez -- Corrección al obtener extensión de imagen y verificación del código 2026-03-15
 /**
  * User: TheCodeholic
  * Date: 3/19/2019
@@ -68,12 +70,10 @@ function uploadImage($file, $user)
         if (!is_dir(__DIR__ . "/images")) {
             mkdir(__DIR__ . "/images");
         }
-        // Get the file extension from the filename
+        // Obtener la extensión del archivo a partir del nombre
         $fileName = $file['name'];
-        // Search for the dot in the filename
-        $dotPosition = strpos($fileName, '.');
-        // Take the substring from the dot position till the end of the string
-        $extension = substr($fileName, $dotPosition + 1);
+        // Obtener la extensión del archivo de forma segura
+        $extension = pathinfo($fileName, PATHINFO_EXTENSION);
 
         move_uploaded_file($file['tmp_name'], __DIR__ . "/images/${user['id']}.$extension");
 
@@ -90,25 +90,25 @@ function putJson($users)
 function validateUser($user, &$errors)
 {
     $isValid = true;
-    // Start of validation
+    // Inicio de la validación
     if (!$user['name']) {
         $isValid = false;
-        $errors['name'] = 'Name is mandatory';
+        $errors['name'] = 'El nombre es obligatorio';
     }
     if (!$user['username'] || strlen($user['username']) < 6 || strlen($user['username']) > 16) {
         $isValid = false;
-        $errors['username'] = 'Username is required and it must be more than 6 and less then 16 character';
+        $errors['username'] = 'El nombre de usuario es obligatorio y debe tener entre 6 y 16 caracteres';
     }
     if ($user['email'] && !filter_var($user['email'], FILTER_VALIDATE_EMAIL)) {
         $isValid = false;
-        $errors['email'] = 'This must be a valid email address';
+        $errors['email'] = 'Debe ser una dirección de correo electrónico válida';
     }
 
     if (!filter_var($user['phone'], FILTER_VALIDATE_INT)) {
         $isValid = false;
-        $errors['phone'] = 'This must be a valid phone number';
+        $errors['phone'] = 'Debe ser un número de teléfono válido';
     }
-    // End Of validation
+    // Fin de la validación
 
     return $isValid;
 }

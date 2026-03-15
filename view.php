@@ -1,4 +1,5 @@
 <?php
+// -- nombre  : Johny Mauricio Mita Gutierrez -- Verificación del código 2026-03-15
 include 'partials/header.php';
 require __DIR__ . '/users/users.php';
 
@@ -18,35 +19,35 @@ if (!$user) {
 <div class="container">
     <div class="card">
         <div class="card-header">
-            <h3>View User: <b><?php echo $user['name'] ?></b></h3>
+            <h3>Ver usuario: <b><?php echo $user['name'] ?></b></h3>
         </div>
         <div class="card-body">
-            <a class="btn btn-secondary" href="update.php?id=<?php echo $user['id'] ?>">Update</a>
+            <a class="btn btn-secondary" href="update.php?id=<?php echo $user['id'] ?>">Actualizar</a>
             <form style="display: inline-block" method="POST" action="delete.php">
                 <input type="hidden" name="id" value="<?php echo $user['id'] ?>">
-                <button class="btn btn-danger">Delete</button>
+                <button class="btn btn-danger">Eliminar</button>
             </form>
         </div>
         <table class="table">
             <tbody>
             <tr>
-                <th>Name:</th>
+                <th>Nombre:</th>
                 <td><?php echo $user['name'] ?></td>
             </tr>
             <tr>
-                <th>Username:</th>
+                <th>Usuario:</th>
                 <td><?php echo $user['username'] ?></td>
             </tr>
             <tr>
-                <th>Email:</th>
+                <th>Correo electrónico:</th>
                 <td><?php echo $user['email'] ?></td>
             </tr>
             <tr>
-                <th>Phone:</th>
+                <th>Teléfono:</th>
                 <td><?php echo $user['phone'] ?></td>
             </tr>
             <tr>
-                <th>Website:</th>
+                <th>Sitio web:</th>
                 <td>
                     <a target="_blank" href="http://<?php echo $user['website'] ?>">
                         <?php echo $user['website'] ?>
@@ -57,6 +58,5 @@ if (!$user) {
         </table>
     </div>
 </div>
-
 
 <?php include 'partials/footer.php' ?>

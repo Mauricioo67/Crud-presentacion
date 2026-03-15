@@ -5,7 +5,7 @@
         "username": "Karianne",
         "email": "Julianne.OConner@kory.org",
         "phone": "123451234",
-        "website": "kale.biz",
+        "website": "https:\/\/akale.biz.bo",
         "extension": "jpg"
     },
     {
@@ -66,5 +66,13 @@
         "website": "",
         "id": 1879571,
         "extension": "jpg"
+    },
+    {
+        "name": "mau",
+        "username": "mauritziosas",
+        "email": "asdqasa125@gmail.com",
+        "phone": "76066661",
+        "website": "asd.bo",
+        "id": 1359976
     }
 ]

@@ -1,0 +1,34 @@
+# -- nombre  : Johny Mauricio Mita Gutierrez -- Creación de Github Actions para verificación de código 2026-03-15
+name: PHP Code Verification
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          
+      - name: Verify PHP Syntax
+        run: |
+          echo "Verificando sintaxis de archivos PHP..."
+          find . -name "*.php" -exec php -l {} \;
+        
+      - name: Verify JSON Configuration
+        run: |
+          if [ -f "users/users.json" ]; then
+            echo "Verificando validez del JSON..."
+            jq empty users/users.json
+          fi
